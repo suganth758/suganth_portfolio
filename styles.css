@@ -285,13 +285,15 @@ ul {
     0 24px 60px rgba(0, 0, 0, 0.8),
     0 0 42px rgba(229, 9, 20, 0.22);
   margin-bottom: 1.6rem;
+  background-color: #1a1a1a;
 }
 
 .intro-portrait-circle img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center top;
+  display: block;
 }
 
 .intro-meta-line {
@@ -407,7 +409,12 @@ ul {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center top;
+  display: block;
+}
+
+.tile-photo {
+  background-color: #1a1a1a;
 }
 
 .tile-red-dot {
@@ -701,7 +708,7 @@ ul {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center top;
 }
 
 .hero-vignette {
@@ -1404,12 +1411,15 @@ ul {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   aspect-ratio: 16 / 10;
+  background-color: #181818;
 }
 
 .feature-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
   transition: transform 0.75s var(--ease-expo);
 }
 
@@ -1544,14 +1554,16 @@ ul {
   border: 2px solid var(--border-subtle);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
   margin: 0 auto;
+  background-color: #1a1a1a;
 }
 
 .about-pilot-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center top;
   transition: transform 0.7s var(--ease-expo);
+  display: block;
 }
 
 .about-pilot-photo:hover img {
@@ -1983,6 +1995,24 @@ ul {
 .reveal-up.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Safety: if JS never marks elements visible (e.g. GSAP loads but ScrollTrigger
+   fails to fire because element is hidden in display:none shell), force them
+   visible after a CSS delay so the portrait is never permanently hidden. */
+.portfolio-shell.is-revealed .reveal-up {
+  animation: revealFallback 0.75s var(--ease-expo) 0.4s both;
+}
+
+.portfolio-shell.is-revealed .reveal-up.is-visible {
+  animation: none;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes revealFallback {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ==========================================================================

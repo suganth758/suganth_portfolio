@@ -535,6 +535,19 @@ function initPortfolioAnimations() {
     return;
   }
 
+  // Force-reveal any elements already in or near the viewport immediately
+  // This prevents portraits from staying invisible when ScrollTrigger
+  // doesn't fire because the shell was previously display:none
+  const forceVisible = () => {
+    const vph = window.innerHeight;
+    reveals.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vph * 1.1) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
+
   if (typeof window.gsap !== 'undefined') {
     const gsap = window.gsap;
     if (typeof window.ScrollTrigger !== 'undefined') {
@@ -563,15 +576,22 @@ function initPortfolioAnimations() {
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
-              start: 'top 90%',
+              start: 'top 95%',
               once: true,
+              onEnter: () => el.classList.add('is-visible'),
             },
           }
         );
       });
+      // Also force-reveal anything visible right now
+      window.setTimeout(forceVisible, 150);
       return;
     }
   }
+
+  // Native IntersectionObserver fallback
+  // Also immediately reveal elements already in view
+  forceVisible();
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -582,8 +602,12 @@ function initPortfolioAnimations() {
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.05 }
   );
 
-  reveals.forEach((el) => observer.observe(el));
+  reveals.forEach((el) => {
+    if (!el.classList.contains('is-visible')) {
+      observer.observe(el);
+    }
+  });
 }
