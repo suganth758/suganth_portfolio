@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUGANTH C J — Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Personal developer portfolio of Suganth C J — MCA Student, Aspiring Software Developer, Full-Stack & Deep Learning Builder."
+  />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" href="data:," />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-intro">
+  <!-- Subtle 2D Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. CINEMATIC INTRO SCREEN (Screen 1)
+  ========================================================== -->
+  <section class="screen screen-intro is-active" id="introScreen" aria-label="Cinematic Introduction">
+    <div class="intro-backdrop" aria-hidden="true">
+      <div class="intro-glow-red"></div>
+      <div class="intro-glow-deep"></div>
+      <div class="intro-vignette"></div>
+    </div>
+
+    <button type="button" class="skip-intro-btn" id="skipIntroBtn">
+      <span>SKIP INTRO</span>
+      <i data-lucide="arrow-right"></i>
+    </button>
+
+    <div class="intro-stage container">
+      <!-- Phase 1: A SUGANTH ORIGINAL -->
+      <div class="intro-original-mark intro-seq-1" id="introOriginalMark">
+        <p class="original-kicker">A SUGANTH ORIGINAL</p>
+        <span class="original-line" aria-hidden="true"></span>
+      </div>
+
+      <!-- Phase 2: Oversized Title + Portrait + Enter -->
+      <div class="intro-reveal-block" id="introRevealBlock">
+        <h1 class="intro-title">SUGANTH</h1>
+        <p class="intro-series-tag">ASPIRING SOFTWARE DEVELOPER</p>
+
+        <div class="intro-portrait-circle">
+          <img
+            src="assets/about-portrait.jpg"
+            alt="Suganth C J"
+            fetchpriority="high"
+          />
+        </div>
+
+        <p class="intro-meta-line">MCA STUDENT · SOFTWARE DEVELOPER · WEB &amp; AI</p>
+
+        <button type="button" class="btn-intro-enter" id="enterBtn">
+          <i data-lucide="play"></i>
+          <span>ENTER</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. WHO'S WATCHING SCREEN (Screen 2)
+  ========================================================== -->
+  <section class="screen screen-profiles" id="profilesScreen" aria-label="Who's Watching" aria-hidden="true">
+    <div class="profiles-stage container">
+      <h2 class="profiles-heading">Who's watching?</h2>
+
+      <div class="profiles-grid" role="list">
+        <button
+          type="button"
+          class="profile-tile"
+          data-profile="suganth"
+          data-target="#hero"
+          role="listitem"
+        >
+          <div class="tile-box tile-photo">
+            <img src="assets/about-portrait.jpg" alt="Suganth Profile" />
+            <span class="tile-red-dot" aria-hidden="true"></span>
+          </div>
+          <span class="tile-name">Suganth</span>
+          <span class="tile-sub">The full series, in order</span>
+        </button>
+
+        <button
+          type="button"
+          class="profile-tile"
+          data-profile="recruiter"
+          data-target="#full-story"
+          role="listitem"
+        >
+          <div class="tile-box tile-blue">
+            <span class="tile-letter">R</span>
+          </div>
+          <span class="tile-name">Recruiter</span>
+          <span class="tile-sub">Resume, credentials &amp; overview first</span>
+        </button>
+
+        <button
+          type="button"
+          class="profile-tile"
+          data-profile="developer"
+          data-target="#projects"
+          role="listitem"
+        >
+          <div class="tile-box tile-green">
+            <span class="tile-letter">D</span>
+          </div>
+          <span class="tile-name">Developer</span>
+          <span class="tile-sub">Projects, stack &amp; live demos first</span>
+        </button>
+
+        <button
+          type="button"
+          class="profile-tile"
+          data-profile="explorer"
+          data-target="#about"
+          role="listitem"
+        >
+          <div class="tile-box tile-orange">
+            <span class="tile-letter">E</span>
+          </div>
+          <span class="tile-name">Explorer</span>
+          <span class="tile-sub">The story &amp; journey first</span>
+        </button>
+      </div>
+
+      <p class="profiles-footnote">
+        Every profile watches the same true story of Suganth C J — it only changes what plays first.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. MAIN PORTFOLIO DASHBOARD
+  ========================================================== -->
+  <div class="portfolio-shell" id="portfolioShell" aria-hidden="true">
+    <!-- Top Header Navigation -->
+    <header class="site-header" id="siteHeader">
+      <nav class="nav-container" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-brand" aria-label="Suganth C J Home">
+          <span class="brand-s">S</span>
+          <span class="brand-series">SERIES</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#credentials" class="nav-link">Credentials</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#journey" class="nav-link">Journey</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <button type="button" class="nav-profile-chip" id="switchProfileBtn" title="Switch Profile">
+            <img src="assets/about-portrait.jpg" alt="" />
+            <span id="activeProfileLabel">Suganth</span>
+          </button>
+          <a href="#contact" class="nav-cta-btn">LET'S BUILD</a>
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-head">
+        <div class="nav-brand">
+          <span class="brand-s">S</span>
+          <span class="brand-series">SERIES</span>
+        </div>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close Menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#credentials" class="mobile-nav-link">Credentials</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#journey" class="mobile-nav-link">Journey</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero" id="hero">
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="hero-portrait-bg">
+            <img src="assets/hero-portrait.jpg" alt="Suganth C J portrait" />
+          </div>
+          <div class="hero-vignette"></div>
+          <div class="hero-currently-note">
+            <span>CURRENTLY</span>
+            <p>Exploring software development and new technologies.</p>
+          </div>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="hero-left">
+            <div class="hero-s-badge reveal-hero">
+              <span class="brand-s-sm">S</span>
+              <span>SERIES</span>
+            </div>
+
+            <h1 class="hero-name reveal-hero">SUGANTH C J</h1>
+            <p class="hero-series-red reveal-hero">THE SERIES</p>
+
+            <div class="hero-match-row reveal-hero">
+              <span class="match-score">2025–2027</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-pill">MCA · SR University</span>
+              <span class="meta-dot">•</span>
+              <span>2 Featured Projects</span>
+              <span class="meta-dot">•</span>
+              <span>4 Certifications</span>
+            </div>
+
+            <p class="hero-sub-mono reveal-hero">MCA STUDENT | ASPIRING SOFTWARE DEVELOPER</p>
+
+            <p class="hero-bio reveal-hero">
+              An aspiring software developer passionate about building meaningful digital products, collaborative platforms and intelligent applications.
+            </p>
+
+            <div class="hero-btn-row reveal-hero">
+              <button type="button" class="btn-white-play" id="heroReplayIntroBtn">
+                <i data-lucide="play"></i>
+                <span>Play Intro</span>
+              </button>
+              <a href="#full-story" class="btn-dark-outline">
+                <i data-lucide="file-text"></i>
+                <span>View Full Story</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Continue Exploring Strip -->
+          <div class="continue-exploring reveal-hero">
+            <p class="continue-label">Continue Exploring</p>
+            <div class="continue-grid">
+              <a href="#full-story" class="episode-nav-card">
+                <span class="ep-tag">EPISODE 01</span>
+                <h3>THE FULL STORY</h3>
+                <p>Introduction &amp; Education</p>
+                <span class="ep-progress" aria-hidden="true"><span style="width: 75%;"></span></span>
+              </a>
+
+              <a href="#credentials" class="episode-nav-card">
+                <span class="ep-tag">EPISODE 02</span>
+                <h3>MY CREDENTIALS</h3>
+                <p>4 Verified Certifications</p>
+                <span class="ep-progress" aria-hidden="true"><span style="width: 85%;"></span></span>
+              </a>
+
+              <a href="#skills" class="episode-nav-card">
+                <span class="ep-tag">EPISODE 03</span>
+                <h3>MY SKILLS</h3>
+                <p>5 Core Tech Domains</p>
+                <span class="ep-progress" aria-hidden="true"><span style="width: 70%;"></span></span>
+              </a>
+
+              <a href="#projects" class="episode-nav-card">
+                <span class="ep-tag">EPISODE 04</span>
+                <h3>MY PROJECTS</h3>
+                <p>CodeSync &amp; BrainScan</p>
+                <span class="ep-progress" aria-hidden="true"><span style="width: 92%;"></span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. THE FULL STORY
+      ========================================================== -->
+      <section class="section full-story-section" id="full-story">
+        <div class="container">
+          <div class="section-head-split reveal-up">
+            <div>
+              <span class="section-kicker">THE SCREENPLAY</span>
+              <h2 class="section-display-title">THE FULL STORY</h2>
+            </div>
+            <button type="button" class="btn-dark-outline" id="printStoryBtn">
+              <i data-lucide="printer"></i>
+              <span>PRINT PROFILE</span>
+            </button>
+          </div>
+
+          <div class="dossier-card reveal-up">
+            <div class="dossier-header">
+              <div>
+                <span class="dossier-label">CURRICULUM VITAE · VERIFIED PROFILE</span>
+                <h3 class="dossier-name">SUGANTH C J</h3>
+                <p class="dossier-role">
+                  MCA STUDENT | ASPIRING SOFTWARE DEVELOPER · Dindigul, Tamil Nadu, India
+                </p>
+              </div>
+              <div class="dossier-contacts">
+                <a href="mailto:suganthchandru2@gmail.com">
+                  <i data-lucide="mail"></i>
+                  <span>suganthchandru2@gmail.com</span>
+                </a>
+                <a href="tel:+918220675885">
+                  <i data-lucide="phone"></i>
+                  <span>+91-8220675885</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="dossier-grid">
+              <!-- Left Column -->
+              <div class="dossier-col">
+                <div class="dossier-block">
+                  <h4 class="dossier-block-title">PERSONAL INTRODUCTION &amp; CAREER OBJECTIVE</h4>
+                  <p class="dossier-prose">
+                    To secure an entry-level position in a reputed organization where I can apply my academic knowledge and technical skills, gain practical experience, and contribute meaningfully to organizational objectives while continuously improving my professional abilities, adapting to new challenges, and building a strong foundation for long-term career growth.
+                  </p>
+                </div>
+
+                <div class="dossier-block">
+                  <h4 class="dossier-block-title">ACADEMIC BACKGROUND</h4>
+                  <div class="dossier-edu-item">
+                    <div class="dossier-edu-top">
+                      <strong>SR University</strong>
+                      <span class="dossier-year">2025–2027</span>
+                    </div>
+                    <p class="dossier-edu-deg">MASTER OF COMPUTER APPLICATIONS (MCA) IN COMPUTER SCIENCE</p>
+                    <p class="dossier-edu-meta">Hanamkonda, Telangana · Currently Pursuing · Coursework: Data Structures &amp; Algorithms, SQL, TCP/IP Model, RESTful Web Applications, Cloud Service Models</p>
+                  </div>
+
+                  <div class="dossier-edu-item">
+                    <div class="dossier-edu-top">
+                      <strong>Dr NGP Arts and Science College</strong>
+                      <span class="dossier-year">2021–2024</span>
+                    </div>
+                    <p class="dossier-edu-deg">BACHELOR OF SCIENCE (B.SC) — INFORMATION TECHNOLOGY</p>
+                    <p class="dossier-edu-meta">Coimbatore, Tamil Nadu · Completed degree with strong foundation in programming and computer science fundamentals</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column -->
+              <div class="dossier-col">
+                <div class="dossier-block">
+                  <h4 class="dossier-block-title">CAREER INTERESTS</h4>
+                  <p class="dossier-prose">
+                    Passionate about full-stack web engineering, real-time collaborative systems, cloud service architectures, and deep learning applications. Focused on writing clean code and solving practical engineering problems.
+                  </p>
+                </div>
+
+                <div class="dossier-block">
+                  <h4 class="dossier-block-title">TECHNICAL SKILLS OVERVIEW</h4>
+                  <div class="dossier-skill-group">
+                    <strong>Programming Languages</strong>
+                    <p>Python, C</p>
+                  </div>
+                  <div class="dossier-skill-group">
+                    <strong>Web Technologies</strong>
+                    <p>HTML, CSS, JavaScript</p>
+                  </div>
+                  <div class="dossier-skill-group">
+                    <strong>Database</strong>
+                    <p>MySQL, Database Design</p>
+                  </div>
+                  <div class="dossier-skill-group">
+                    <strong>Tools &amp; Technologies</strong>
+                    <p>Git, GitHub, VS Code, GitHub Copilot</p>
+                  </div>
+                  <div class="dossier-skill-group">
+                    <strong>Core Computer Science</strong>
+                    <p>Data Structures, Algorithms, Object-Oriented Programming, DBMS</p>
+                  </div>
+                </div>
+
+                <div class="dossier-actions-row">
+                  <a
+                    href="https://www.linkedin.com/in/suganth-chandrasekaran"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="dossier-link-btn"
+                  >
+                    <i data-lucide="linkedin"></i>
+                    <span>LinkedIn</span>
+                  </a>
+                  <a href="#projects" class="dossier-link-btn">
+                    <i data-lucide="folder-git-2"></i>
+                    <span>Explore Projects</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. MY CREDENTIALS (Education Timeline & Certifications)
+      ========================================================== -->
+      <section class="section credentials-section" id="credentials">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <span class="section-kicker">VERIFIED CREDENTIALS</span>
+            <h2 class="section-display-title">CERTIFIED · 4 CREDENTIALS</h2>
+            <p class="section-lead">
+              Academic foundations paired with verified training in cloud architecture, CI/CD pipelines, prompt engineering, and Python algorithms.
+            </p>
+          </div>
+
+          <!-- Education Timeline inside Credentials -->
+          <div class="cred-timeline reveal-up">
+            <div class="cred-timeline-item">
+              <span class="cred-time-year">2025 – 2027</span>
+              <h3>Master of Computer Applications (MCA)</h3>
+              <p class="cred-time-school">SR University · Hanamkonda, Telangana</p>
+              <p class="cred-time-desc">
+                Pursuing MCA in Computer Science with coursework in Data Structures &amp; Algorithms, SQL, TCP/IP Model, RESTful Web Applications, and Cloud Service Models.
+              </p>
+            </div>
+            <div class="cred-timeline-item">
+              <span class="cred-time-year">2021 – 2024</span>
+              <h3>B.Sc. Information Technology</h3>
+              <p class="cred-time-school">Dr NGP Arts and Science College · Coimbatore, Tamil Nadu</p>
+              <p class="cred-time-desc">
+                Completed undergraduate studies with a strong foundation in programming and computer science fundamentals.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Certification Cards -->
+          <div class="credentials-grid">
+            <article class="cred-card reveal-up">
+              <div class="cred-card-top">
+                <i data-lucide="award" class="cred-icon"></i>
+                <span class="cred-num">01</span>
+              </div>
+              <span class="cred-provider">AWS ACADEMY</span>
+              <h3 class="cred-title">AWS Academy Graduate – Microservices and CI/CD Pipeline Builder</h3>
+            </article>
+
+            <article class="cred-card reveal-up">
+              <div class="cred-card-top">
+                <i data-lucide="cloud" class="cred-icon"></i>
+                <span class="cred-num">02</span>
+              </div>
+              <span class="cred-provider">AWS ACADEMY</span>
+              <h3 class="cred-title">AWS Academy Graduate – Cloud Developing</h3>
+            </article>
+
+            <article class="cred-card reveal-up">
+              <div class="cred-card-top">
+                <i data-lucide="sparkles" class="cred-icon"></i>
+                <span class="cred-num">03</span>
+              </div>
+              <span class="cred-provider">INFOSYS SPRINGBOARD</span>
+              <h3 class="cred-title">Prompt Engineering</h3>
+            </article>
+
+            <article class="cred-card reveal-up">
+              <div class="cred-card-top">
+                <i data-lucide="code-2" class="cred-icon"></i>
+                <span class="cred-num">04</span>
+              </div>
+              <span class="cred-provider">LINKEDIN LEARNING</span>
+              <h3 class="cred-title">Python Data Structures and Algorithms</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. MY SKILL UNIVERSE (Interactive Category Selector + Cards)
+      ========================================================== -->
+      <section class="section skills-section" id="skills">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <span class="section-kicker">S · SERIES</span>
+            <h2 class="section-display-title">MY SKILL UNIVERSE</h2>
+          </div>
+
+          <div class="skill-universe-layout reveal-up">
+            <!-- Left Interactive Category Selector -->
+            <div class="skill-tabs" role="tablist" aria-label="Skill Categories">
+              <button type="button" class="skill-tab is-active" data-skill-cat="programming" role="tab" aria-selected="true">
+                <span class="skill-tab-title">PROGRAMMING LANGUAGES</span>
+                <span class="skill-tab-sub">2 skills · Core programming foundation</span>
+              </button>
+
+              <button type="button" class="skill-tab" data-skill-cat="web" role="tab" aria-selected="false">
+                <span class="skill-tab-title">WEB TECHNOLOGIES</span>
+                <span class="skill-tab-sub">3 skills · Interfaces &amp; web development</span>
+              </button>
+
+              <button type="button" class="skill-tab" data-skill-cat="database" role="tab" aria-selected="false">
+                <span class="skill-tab-title">DATABASE</span>
+                <span class="skill-tab-sub">2 skills · Schema &amp; relational modeling</span>
+              </button>
+
+              <button type="button" class="skill-tab" data-skill-cat="tools" role="tab" aria-selected="false">
+                <span class="skill-tab-title">DEVELOPMENT TOOLS</span>
+                <span class="skill-tab-sub">4 skills · Daily shipping workflow</span>
+              </button>
+
+              <button type="button" class="skill-tab" data-skill-cat="core" role="tab" aria-selected="false">
+                <span class="skill-tab-title">CORE COMPUTER SCIENCE</span>
+                <span class="skill-tab-sub">4 skills · Engineering fundamentals</span>
+              </button>
+            </div>
+
+            <!-- Right Active Category Showcase Panel -->
+            <div class="skill-stage" id="skillStage" role="tabpanel">
+              <div class="skill-stage-head">
+                <div class="skill-stage-title-wrap">
+                  <div class="skill-stage-icon" id="skillStageIcon">
+                    <i data-lucide="code-2"></i>
+                  </div>
+                  <div>
+                    <h3 class="skill-stage-title" id="skillStageTitle">PROGRAMMING LANGUAGES</h3>
+                    <p class="skill-stage-sub" id="skillStageSub">Core programming foundation</p>
+                  </div>
+                </div>
+                <span class="skill-count-pill" id="skillCountPill">2 ITEMS</span>
+              </div>
+
+              <div class="skill-items-grid" id="skillItemsGrid">
+                <div class="skill-item-card">
+                  <span class="skill-item-num">01</span>
+                  <strong class="skill-item-name">Python</strong>
+                </div>
+                <div class="skill-item-card">
+                  <span class="skill-item-num">02</span>
+                  <strong class="skill-item-name">C</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. FEATURED PROJECTS (Shown ONLY ONCE in One Dedicated Section)
+      ========================================================== -->
+      <section class="section projects-section" id="projects">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <span class="section-kicker">S · ORIGINALS · 2 LIVE</span>
+            <h2 class="section-display-title">FEATURED PROJECTS</h2>
+            <p class="section-lead">
+              Production-deployed applications combining full-stack engineering, real-time systems, and deep learning.
+            </p>
+          </div>
+
+          <div class="features-stack">
+            <!-- Feature 01: CodeSync -->
+            <article class="feature-card reveal-up">
+              <div class="feature-media">
+                <img
+                  src="assets/project-codesync.jpg"
+                  alt="CodeSync real-time collaborative coding and learning platform screenshot"
+                  loading="lazy"
+                />
+                <span class="feature-badge">FEATURE 01</span>
+              </div>
+
+              <div class="feature-content">
+                <span class="feature-kicker">REAL-TIME COLLABORATIVE CODING &amp; LEARNING PLATFORM</span>
+                <h3 class="feature-title">CODESYNC</h3>
+                <p class="feature-desc">
+                  Developed a real-time collaborative coding platform that enables multiple users to code, communicate, execute, and debug together in shared rooms.
+                </p>
+
+                <span class="feature-subhead">KEY FEATURES</span>
+                <ul class="feature-list">
+                  <li><i data-lucide="check-circle-2"></i> Real-time code synchronization, user presence, team chat, and activity tracking using Socket.IO</li>
+                  <li><i data-lucide="check-circle-2"></i> Multi-language code execution with runtime error handling and collaborative debugging</li>
+                  <li><i data-lucide="check-circle-2"></i> Gemini API integration for context-aware code explanation, review, refactoring, and debugging</li>
+                  <li><i data-lucide="check-circle-2"></i> Secure user authentication, room management, and persistent user preferences</li>
+                </ul>
+
+                <div class="feature-tech">
+                  <span>React.js</span>
+                  <span>Vite</span>
+                  <span>Node.js</span>
+                  <span>Express.js</span>
+                  <span>MongoDB</span>
+                  <span>Socket.IO</span>
+                  <span>Gemini API</span>
+                </div>
+
+                <div class="feature-actions">
+                  <a
+                    href="https://codesync-nu-five.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-live-demo"
+                  >
+                    <span>LIVE DEMO</span>
+                    <i data-lucide="external-link"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 02: BrainScan -->
+            <article class="feature-card feature-card--reverse reveal-up">
+              <div class="feature-media">
+                <img
+                  src="assets/project-brainscan.jpg"
+                  alt="BrainScan deep learning MRI brain tumor detection screenshot"
+                  loading="lazy"
+                />
+                <span class="feature-badge">FEATURE 02</span>
+              </div>
+
+              <div class="feature-content">
+                <span class="feature-kicker">BRAIN TUMOR DETECTION FROM MRI IMAGES</span>
+                <h3 class="feature-title">BRAINSCAN</h3>
+                <p class="feature-desc">
+                  Developed a deep learning-based system to detect and classify brain tumors from MRI scan images.
+                </p>
+
+                <span class="feature-subhead">KEY FEATURES</span>
+                <ul class="feature-list">
+                  <li><i data-lucide="check-circle-2"></i> Convolutional Neural Network (CNN) implementation for medical image analysis</li>
+                  <li><i data-lucide="check-circle-2"></i> MRI image classification and automated feature extraction</li>
+                  <li><i data-lucide="check-circle-2"></i> Model training and evaluation on labeled MRI datasets</li>
+                </ul>
+
+                <div class="feature-tech">
+                  <span>Python</span>
+                  <span>TensorFlow</span>
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>CNN</span>
+                </div>
+
+                <div class="feature-actions">
+                  <a
+                    href="https://brainscan-2.onrender.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-live-demo"
+                  >
+                    <span>LIVE DEMO</span>
+                    <i data-lucide="external-link"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. ABOUT & MY JOURNEY
+      ========================================================== -->
+      <section class="section about-section" id="about">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <span class="section-kicker">THE PILOT</span>
+            <h2 class="section-display-title">ABOUT ME</h2>
+          </div>
+
+          <div class="about-pilot-grid reveal-up">
+            <div class="about-pilot-photo">
+              <img src="assets/about-portrait.jpg" alt="Suganth C J" loading="lazy" />
+            </div>
+
+            <div class="about-pilot-body">
+              <blockquote class="about-quote">
+                "I'm Suganth C J, currently pursuing my Master of Computer Applications at SR University. I completed my Bachelor of Science in Information Technology at Dr NGP Arts and Science College. I have a strong interest in software development, programming, web technologies and problem-solving. My goal is to grow as a software developer by building meaningful applications and continuously learning new technologies."
+              </blockquote>
+              <p class="about-attribution">— SUGANTH C J · MCA STUDENT, SR UNIVERSITY</p>
+
+              <div class="about-stats-grid">
+                <div class="about-stat-card">
+                  <span class="stat-label">BASED IN</span>
+                  <strong class="stat-value">Dindigul, Tamil Nadu, India</strong>
+                </div>
+                <div class="about-stat-card">
+                  <span class="stat-label">CURRENT DEGREE</span>
+                  <strong class="stat-value">MCA</strong>
+                </div>
+                <div class="about-stat-card">
+                  <span class="stat-label">DEGREE DURATION</span>
+                  <strong class="stat-value">2025–2027</strong>
+                </div>
+                <div class="about-stat-card">
+                  <span class="stat-label">UNDERGRADUATE</span>
+                  <strong class="stat-value">B.Sc. Information Technology (2021–2024)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY JOURNEY (Season Switcher + Episode Cards) -->
+      <section class="section journey-section" id="journey">
+        <div class="container">
+          <div class="journey-head-row reveal-up">
+            <div>
+              <span class="section-kicker">2 SEASONS</span>
+              <h2 class="section-display-title">MY JOURNEY</h2>
+              <p class="journey-season-sub" id="journeySeasonSub">S02 BUILDING REAL SOFTWARE · 2025–2027 · 3 Episodes</p>
+            </div>
+
+            <div class="season-tabs" role="tablist" aria-label="Journey Seasons">
+              <button type="button" class="season-tab is-active" data-season="s2" role="tab" aria-selected="true">
+                <span class="season-num">SEASON 02</span>
+                <span class="season-name">MCA &amp; Building Real Software</span>
+              </button>
+              <button type="button" class="season-tab" data-season="s1" role="tab" aria-selected="false">
+                <span class="season-num">SEASON 01</span>
+                <span class="season-name">The Beginning — B.Sc IT</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="episodes-grid reveal-up" id="journeyEpisodesGrid">
+            <article class="journey-episode-card ep-tint-1">
+              <div class="ep-card-top">
+                <span class="ep-pill">SR UNIVERSITY</span>
+                <span class="ep-watermark">E01</span>
+              </div>
+              <span class="ep-date">2025–2027 · CURRENTLY PURSUING</span>
+              <h3>MASTER OF COMPUTER APPLICATIONS</h3>
+              <p>Pursuing MCA at SR University in Hanamkonda, Telangana — deepening software engineering, cloud, and application architecture skills.</p>
+            </article>
+
+            <article class="journey-episode-card ep-tint-2">
+              <div class="ep-card-top">
+                <span class="ep-pill">2 LIVE PROJECTS</span>
+                <span class="ep-watermark">E02</span>
+              </div>
+              <span class="ep-date">LIVE DEPLOYED PROJECTS</span>
+              <h3>THE BUILDER — CODESYNC &amp; BRAINSCAN</h3>
+              <p>Built CodeSync, a real-time collaborative coding platform powered by Socket.IO and Gemini API, alongside BrainScan, a TensorFlow CNN MRI tumor detector.</p>
+            </article>
+
+            <article class="journey-episode-card ep-tint-3">
+              <div class="ep-card-top">
+                <span class="ep-pill">4 CERTIFICATIONS</span>
+                <span class="ep-watermark">E03</span>
+              </div>
+              <span class="ep-date">VERIFIED CERTIFICATIONS</span>
+              <h3>CLOUD, CI/CD &amp; AI CREDENTIALS</h3>
+              <p>Completed AWS Academy Microservices &amp; CI/CD Pipeline Builder, AWS Academy Cloud Developing, Infosys Springboard Prompt Engineering, and Python DSA.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. CONTACT SECTION (Direct Info + Working Form)
+      ========================================================== -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <h2 class="contact-display-title">
+              LET'S BUILD SOMETHING <span class="text-red">GREAT</span> TOGETHER.
+            </h2>
+            <p class="section-lead">
+              Open to software developer internships, entry-level engineering roles, and collaborative projects.
+            </p>
+          </div>
+
+          <div class="contact-split reveal-up">
+            <!-- Left Direct Contact Card -->
+            <div class="contact-info-card">
+              <span class="section-kicker">DIRECT CONTACT</span>
+              <h3 class="contact-card-name">SUGANTH C J</h3>
+
+              <div class="contact-links-list">
+                <a href="mailto:suganthchandru2@gmail.com" class="contact-row">
+                  <i data-lucide="mail"></i>
+                  <span>suganthchandru2@gmail.com</span>
+                </a>
+                <a href="tel:+918220675885" class="contact-row">
+                  <i data-lucide="phone"></i>
+                  <span>+91-8220675885</span>
+                </a>
+                <div class="contact-row contact-row--static">
+                  <i data-lucide="map-pin"></i>
+                  <span>Dindigul, Tamil Nadu, India</span>
+                </div>
+              </div>
+
+              <div class="contact-social-row">
+                <a
+                  href="https://www.linkedin.com/in/suganth-chandrasekaran"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-social-chip"
+                >
+                  <i data-lucide="linkedin"></i>
+                  <span>LINKEDIN</span>
+                </a>
+                <a href="mailto:suganthchandru2@gmail.com" class="btn-social-chip">
+                  <i data-lucide="mail"></i>
+                  <span>EMAIL</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Contact Form -->
+            <form class="contact-form-card" id="contactForm" novalidate>
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="senderName">Your Name</label>
+                  <input type="text" id="senderName" name="name" placeholder="Recruiter or collaborator name" required />
+                </div>
+                <div class="form-field">
+                  <label for="senderEmail">Email Address</label>
+                  <input type="email" id="senderEmail" name="email" placeholder="you@company.com" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="msgSubject">Subject</label>
+                <input type="text" id="msgSubject" name="subject" placeholder="Software Developer Opportunity / Project Inquiry" required />
+              </div>
+
+              <div class="form-field">
+                <label for="msgBody">Message</label>
+                <textarea id="msgBody" name="message" rows="4" placeholder="Tell me about the role, team, or project..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-prepare-msg">
+                <span>PREPARE MESSAGE</span>
+                <i data-lucide="send"></i>
+              </button>
+
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           10. FINAL SCREEN ("TO BE CONTINUED...")
+      ========================================================== -->
+      <section class="section final-screen-section" id="finale">
+        <div class="container final-stage reveal-up">
+          <span class="section-kicker">THE NEXT EPISODE</span>
+          <h2 class="finale-title">TO BE CONTINUED...</h2>
+          <p class="finale-name">SUGANTH C J</p>
+          <p class="finale-sub">MCA STUDENT · ASPIRING SOFTWARE DEVELOPER</p>
+
+          <div class="finale-actions">
+            <a href="#contact" class="btn-live-demo">
+              <i data-lucide="play"></i>
+              <span>LET'S BUILD</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/suganth-chandrasekaran"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-dark-outline"
+            >
+              <span>LINKEDIN</span>
+              <i data-lucide="external-link"></i>
+            </a>
+            <a href="mailto:suganthchandru2@gmail.com" class="btn-dark-outline">
+              <span>EMAIL</span>
+              <i data-lucide="external-link"></i>
+            </a>
+            <a href="#full-story" class="btn-dark-outline">
+              <span>FULL STORY</span>
+              <i data-lucide="file-text"></i>
+            </a>
+          </div>
+
+          <div class="finale-replay-row">
+            <a href="#hero" class="replay-link">
+              <i data-lucide="rotate-ccw"></i>
+              <span>WATCH AGAIN</span>
+            </a>
+            <button type="button" class="replay-link" id="replayOpeningBtn">
+              <i data-lucide="film"></i>
+              <span>REPLAY OPENING</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="nav-brand">
+          <span class="brand-s">S</span>
+          <span class="brand-series">SERIES</span>
+        </div>
+        <p>&copy; <span id="currentYear">2026</span> Suganth C J. Personal Developer Portfolio.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Libraries: Lucide Icons + GSAP & ScrollTrigger -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
