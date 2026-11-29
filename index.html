@@ -34,33 +34,37 @@
       <div class="intro-vignette"></div>
     </div>
 
+    <div class="intro-portrait-stage" id="introPortraitStage">
+      <img
+        src="assets/hero-portrait.jpg"
+        alt="Suganth C J"
+        class="intro-portrait-img"
+        fetchpriority="high"
+      />
+      <div class="intro-portrait-fade" aria-hidden="true"></div>
+    </div>
+
     <button type="button" class="skip-intro-btn" id="skipIntroBtn">
       <span>SKIP INTRO</span>
       <i data-lucide="arrow-right"></i>
     </button>
 
     <div class="intro-stage container">
-      <!-- Phase 1: A SUGANTH ORIGINAL -->
-      <div class="intro-original-mark intro-seq-1" id="introOriginalMark">
-        <p class="original-kicker">A SUGANTH ORIGINAL</p>
-        <span class="original-line" aria-hidden="true"></span>
-      </div>
-
-      <!-- Phase 2: Oversized Title + Portrait + Enter -->
-      <div class="intro-reveal-block" id="introRevealBlock">
-        <h1 class="intro-title">SUGANTH</h1>
-        <p class="intro-series-tag">ASPIRING SOFTWARE DEVELOPER</p>
-
-        <div class="intro-portrait-circle">
-          <img
-            src="assets/about-portrait.jpg"
-            alt="Suganth C J"
-            fetchpriority="high"
-          />
+      <!-- Top: A SUGANTH ORIGINAL + SUGANTH + ASPIRING SOFTWARE DEVELOPER -->
+      <div class="intro-top-group">
+        <div class="intro-original-mark intro-seq-1" id="introOriginalMark">
+          <p class="original-kicker">A SUGANTH ORIGINAL</p>
+          <span class="original-line" aria-hidden="true"></span>
         </div>
 
-        <p class="intro-meta-line">MCA STUDENT · SOFTWARE DEVELOPER · WEB &amp; AI</p>
+        <div class="intro-reveal-block" id="introRevealBlock">
+          <h1 class="intro-title">SUGANTH</h1>
+          <p class="intro-series-tag">ASPIRING SOFTWARE DEVELOPER</p>
+        </div>
+      </div>
 
+      <!-- Bottom: Minimal ENTER button -->
+      <div class="intro-bottom-cta" id="introBottomCta">
         <button type="button" class="btn-intro-enter" id="enterBtn">
           <i data-lucide="play"></i>
           <span>ENTER</span>

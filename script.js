@@ -169,23 +169,47 @@ function initIntroSequence() {
   if (typeof window.gsap === 'undefined') return;
 
   const tl = window.gsap.timeline();
-  tl.from('#introOriginalMark', {
+  tl.from('#introPortraitStage', {
     opacity: 0,
-    y: 12,
-    duration: 0.7,
+    scale: 1.04,
+    duration: 1.1,
     ease: 'power2.out',
-  }).from(
-    '#introRevealBlock > *',
-    {
-      opacity: 0,
-      y: 22,
-      duration: 0.8,
-      stagger: 0.11,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-    },
-    '-=0.2'
-  );
+    clearProps: 'transform,opacity',
+  })
+    .from(
+      '#introOriginalMark',
+      {
+        opacity: 0,
+        y: 12,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      },
+      '-=0.75'
+    )
+    .from(
+      '#introRevealBlock > *',
+      {
+        opacity: 0,
+        y: 20,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      },
+      '-=0.3'
+    )
+    .from(
+      '#introBottomCta',
+      {
+        opacity: 0,
+        y: 16,
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      },
+      '-=0.35'
+    );
 }
 
 /* --------------------------------------------------------------------------
